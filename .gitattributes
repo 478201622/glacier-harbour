@@ -1,0 +1,2 @@
+# Keep content hashes stable across checkouts.
+* -text

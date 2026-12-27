@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101a20"><meta name="referrer" content="no-referrer">
+<title>雪桥与南湾 · 冰川琉璃港</title><meta name="description" content="从炉火街的屋檐到南湾水面，切换四种冬日色调，拖动对比雪桥的变化，或走进同一机位的三维场景。">
+<style>*{box-sizing:border-box}
+:root{--back:#101a20;--text:#f2eee5;--body:#b8c4c6;--dull:#92a6aa;--gold:#e7c38f;--line:rgba(206,225,227,.18);--ink:#0e181e;--serif:"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif;color-scheme:dark;scroll-behavior:smooth}
+body{margin:0;background:var(--back);color:var(--text);font:15px/1.75 "PingFang SC","Microsoft Yahei UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none;transition:color .15s}a:hover{color:var(--gold)}a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+button{color:inherit;cursor:pointer;font:inherit;padding:0;border:0;background:transparent}
+button:not([aria-pressed=true]):hover{color:var(--text)}
+p,figure,h1,h2,h3{margin:0}button,a{touch-action:manipulation}
+p{color:var(--body);line-height:1.95;letter-spacing:.025em;text-wrap:pretty}
+.sleeve{width:min(1540px,92%);margin-inline:auto}
+header{border-bottom:1px solid var(--line);background:var(--ink)}
+.brand,.mast,nav,footer,.inline,.desk,.tabs,.tools,.control,.chapter,.choice,.nick,.wtab,.note,.quick,.lighttools{display:flex;align-items:center}
+.mast,footer,.desk,.tools,.inline,.chapter,.choice,.note,.lighttools{justify-content:space-between}
+.mast{height:82px}.brand{gap:15px}
+.rose{width:53px;height:53px;color:var(--gold)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.065em;text-wrap:balance}
+h1{font-size:25px;line-height:1.3}
+small,.eng,.num{font:11px/1.4 Georgia,serif;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+small{display:block;margin-top:5px;font-size:9px;letter-spacing:.25em}
+nav{gap:clamp(24px,3vw,60px);font-size:14px;letter-spacing:.12em;color:var(--body)}
+.cta{display:inline-flex;align-items:center;gap:18px;border:1px solid #dbc29b80;color:var(--gold);font-size:14px;letter-spacing:.09em;padding:9px 19px;border-radius:2px}
+.cta:hover{background:#edc79016}
+.cta b,.goto b{font:18px/1 Arial;transition:transform .22s}.cta:hover b,.goto:hover b{transform:translate(2px,-2px)}
+section{padding:72px 0 79px;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+section:first-child{padding-top:34px}.desk{margin-bottom:19px;gap:14px;flex-wrap:wrap}
+.nick{gap:14px;font-size:17px;letter-spacing:.07em}.nick .eng{color:var(--dull)}
+.num{color:var(--gold);font:italic 26px/1.1 Georgia,serif;letter-spacing:.02em}
+.slash{color:#607780;font-weight:200}
+.control{gap:22px}.tabs{gap:21px}
+.tabs button,.tools button,.wtab button{color:var(--body);font-size:14px;position:relative;white-space:nowrap;padding:7px 0}
+.tabs button[aria-pressed=true],.tools button[aria-pressed=true],.wtab button[aria-pressed=true]{color:var(--gold)}
+.tabs button[aria-pressed=true]::after,.tools button[aria-pressed=true]::after,.wtab button[aria-pressed=true]::after{content:"";position:absolute;bottom:0;left:0;right:0;height:1px;background:currentColor}
+.vl{height:14px;width:1px;background:var(--line)}
+.layout,.bridge,.watergrid{display:grid;grid-template-columns:minmax(0,1fr) clamp(267px,22vw,350px);gap:clamp(26px,3vw,55px);align-items:start}
+.figure{position:relative;isolation:isolate;overflow:hidden;width:100%;aspect-ratio:16/9;box-shadow:0 12px 40px #040a1033;background:#15262e;--part:0%}
+.figure img,.photo img,.shot img{width:100%;height:100%;display:block;object-fit:cover}
+.figure>img{position:absolute;inset:0;user-select:none;pointer-events:none}
+.figure .prev{z-index:1;clip-path:inset(0 calc(100% - var(--part)) 0 0)}
+.figure .rail{left:var(--part);position:absolute;width:1px;background:#fff;top:0;bottom:0;transform:translateX(-.5px);pointer-events:none;z-index:3;box-shadow:1px 0 5px #13242d85}
+.figure .rail span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#0f1f29bf;border:1px solid #fff;color:white;border-radius:100%;width:42px;height:42px;display:grid;place-items:center;font:22px/1 Georgia;letter-spacing:0}
+.figure input{width:100%;height:100%;margin:0;position:absolute;inset:0;cursor:ew-resize;opacity:.001;z-index:4;touch-action:pan-y;appearance:none}
+.figure input::-webkit-slider-thumb{width:1px;appearance:none;height:100%}
+.figure input::-moz-range-thumb{width:1px;border:none;height:100%}
+.figure:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:4px}
+.tag{position:absolute;top:16px;z-index:2;background:#08141dcc;color:var(--text);padding:4px 12px;font-size:12px;letter-spacing:.1em;pointer-events:none}
+.tag.left{left:16px}.tag.right{right:16px}
+[hidden]{display:none!important}
+.figrow{min-width:0}.tools{margin-top:13px;gap:13px}.quick{gap:21px}
+.hint,.tools span,.hint a,.dim{font-size:13px;color:var(--dull);letter-spacing:.025em}
+button.zoom{color:var(--gold);font-size:13px;display:flex;align-items:center;gap:8px}
+.zoom svg{width:17px;height:17px}
+.copy h2{font-size:clamp(30px,2.4vw,43px);margin:8px 0 13px;line-height:1.4}
+.copy p{font-size:15px;min-height:5em}
+.schemes{margin:19px 0 23px;border-top:1px solid var(--line)}
+.choice{width:100%;min-height:clamp(49px,3.93vw,67px);text-align:left;border-bottom:1px solid var(--line);color:var(--body);gap:12px;font-size:15px;letter-spacing:.08em}
+.choice[aria-pressed=true]{color:var(--gold)}.choice .dot{width:8px;height:8px;transform:rotate(45deg);border:1px solid #79919b;margin-left:2px}
+.choice[aria-pressed=true] .dot{background:var(--gold);border-color:var(--gold)}
+.choice .name{flex:1}
+.chips{display:flex;width:35%;height:20px}.chips i:nth-child(1){flex:5}.chips i:nth-child(2){flex:3}.chips i:nth-child(3){flex:2}
+.goto{display:flex;align-items:center;justify-content:space-between;gap:25px;color:var(--gold);letter-spacing:.07em;font-size:15px}
+.chapter{margin:0 0 27px;gap:26px}.chapter h2{font-size:clamp(26px,2.4vw,38px);line-height:1.5;margin-top:7px}
+.chapter>p{max-width:480px;width:46%}
+.bridge{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(24px,3.6vw,58px)}
+.bridge .figure{aspect-ratio:1790/1392}
+.pair{display:grid;gap:22px}
+.shot{position:relative;display:block;background:#15262e;aspect-ratio:16/9;overflow:hidden;width:100%}
+.shot img{transition:transform .45s}
+.shot:hover img{transform:scale(1.025)}
+.shot span{position:absolute;right:11px;top:11px;font-size:18px;width:32px;height:32px;display:grid;place-items:center;color:white;background:#08161e90}
+.note{margin-top:10px;gap:10px;font-size:14px;line-height:1.55}
+.note a,.hint a{color:var(--gold)}
+.watergrid{grid-template-columns:minmax(0,1fr) clamp(285px,24vw,380px)}
+.wtab{justify-content:space-between;border-bottom:1px solid var(--line);margin-bottom:13px}
+.sample{font-family:Georgia,serif;font-size:13px;letter-spacing:.085em;display:flex;align-items:center;gap:14px;margin:14px 0;color:#d9e3e4}
+.sample i{width:36%;height:34px}.watergrid h3{font-size:25px;margin:12px 0 3px}
+#hydro{min-height:4em}
+.refs{border-top:1px solid var(--line);margin-top:24px;padding-top:18px}
+.mini{display:flex;gap:6px;margin:16px 0}.mini div{flex:1;font-size:12px;letter-spacing:.03em;color:var(--body)}.mini i{display:block;height:25px;margin-bottom:4px}
+.details{font-size:13px;color:var(--dull);line-height:1.9;margin-top:10px}
+.details a{color:var(--gold);text-decoration:underline;text-decoration-color:#e7c38f55;text-underline-offset:4px}
+footer{gap:25px;padding:28px 0 40px;color:var(--body);font-size:14px}
+dialog{border:none;max-width:none;max-height:none;margin:0;padding:0;width:100vw;height:100dvh;background:#070e13;color:var(--text)}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#070e13}
+dialog img{flex:1;object-fit:contain;min-height:0;max-height:calc(100% - 64px)}.lighttools{height:64px;width:94%;margin:auto;gap:12px}
+.lighttools button{padding:6px 16px;border:1px solid var(--line);color:var(--gold)}html:has(dialog[open]){overflow:hidden}
+@media(max-width:1060px){
+ .layout,.watergrid{grid-template-columns:1fr}.copy{display:grid;grid-template-columns:1fr 250px;gap:0 32px;align-items:center}.copy h2,.copy p,.copy .eng{grid-column:1}.copy h2{margin:3px 0}.copy p{min-height:auto}.copy .goto{justify-content:start}.schemes{grid-row:1/5;grid-column:2;margin:0}.bridge{gap:25px}.note{font-size:13px}
+ .watercopy{display:grid;grid-template-columns:1fr 1fr;gap:30px}.refs{margin:0;padding:12px 0}.chapter>p{font-size:14px}.hint,.tools span{font-size:12px}
+}
+@media(max-width:740px){
+ .mast{height:72px}.rose{width:39px;height:39px}.brand{gap:10px}h1{font-size:20px}small{font-size:8px}
+ nav,.nick .eng,.tools .hint,.control .vl{display:none}.cta{padding:7px 12px;gap:8px;font-size:13px}
+ section,section:first-child{padding:31px 0 42px}.desk{display:grid;gap:8px;margin-bottom:13px}.control{gap:29px}.tabs{gap:14px}.tabs button{font-size:14px}
+ .tools{margin-top:8px}.tools button,.tools button.zoom{font-size:13px}.quick{gap:18px}
+ .nick{font-size:16px}.num{font-size:23px}.copy{display:block}.copy h2{font-size:27px;margin:4px 0}.copy p{font-size:14px;min-height:3.9em}.layout{gap:21px}.schemes{display:grid;grid-template-columns:1fr 1fr;gap:0 17px;margin:14px 0}
+ .choice{font-size:13px;letter-spacing:.02em;min-height:47px;gap:7px}.chips{width:30%;height:16px}.choice .dot{width:6px;height:6px}
+ .copy .goto{font-size:14px;justify-content:space-between;padding-top:6px}
+ .chapter{display:block;margin-bottom:15px}.chapter h2{margin:7px 0}.chapter>p{width:auto;line-height:1.85;max-width:none}
+ .bridge,.watercopy{grid-template-columns:1fr;gap:21px}.tag{top:9px;padding:3px 8px;font-size:11px}.tag.left{left:9px}.tag.right{right:9px}.figure .rail span{width:34px;height:34px}
+ .watergrid{gap:19px}.wtab{margin-bottom:5px}.watergrid h3{font-size:23px}#hydro{min-height:0}.refs{padding-top:19px}
+ .hint,.details,.note{font-size:13px}.details{line-height:1.95}.eng{font-size:10px}
+ footer .eng{display:none}footer{padding:22px 0 32px;gap:10px}
+}
+@media(max-width:380px){.rose{width:33px;height:33px}small{font-size:7px}h1{font-size:18px}.quick{gap:12px}.choice{font-size:12px}.chips{width:24%}.cta{padding:7px 9px;font-size:12px}.tools{gap:7px}.control{gap:18px}.tabs{gap:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+#corner{color:var(--body)}#corner:hover{color:var(--gold)}@media(max-width:460px){.control{width:100%;justify-content:space-between;gap:12px}.tabs{gap:12px}.tabs button{font-size:13px}.desk{display:block}.control{margin-top:10px}}
+</style></head>
+<body id="top"><header><div class="sleeve mast">
+<a class="brand" href="#top"><svg class="rose" aria-hidden="true" viewBox="-32 -32 64 64" fill="none" stroke="currentColor"><defs><path id="leaf" d="M0 -24Q10 -14 0 -4Q-10 -14 0 -24Z M0 -26V-30 M-1.7 -28H1.7"/></defs><circle r="26"/><circle r="21.6" stroke-width=".5"/><circle r="4"/>
+<use href="#leaf" transform="rotate(0)"/><use href="#leaf" transform="rotate(30)"/><use href="#leaf" transform="rotate(60)"/><use href="#leaf" transform="rotate(90)"/><use href="#leaf" transform="rotate(120)"/><use href="#leaf" transform="rotate(150)"/><use href="#leaf" transform="rotate(180)"/><use href="#leaf" transform="rotate(210)"/><use href="#leaf" transform="rotate(240)"/><use href="#leaf" transform="rotate(270)"/><use href="#leaf" transform="rotate(300)"/><use href="#leaf" transform="rotate(330)"/></svg><div><h1>雪桥与南湾</h1><small>Glacier Harbour　/　E.01</small></div></a>
+<nav aria-label="章节"><a href="#colours">冬日色谱</a><a href="#bridge">桥下的视线</a><a href="#water">海水与天光</a></nav>
+<a class="cta" href="../">漫游全城 <b>↗</b></a>
+</div></header><main class="sleeve">
+<section id="colours">
+<div class="desk">
+<div class="nick"><span class="num">01</span><span class="slash">/</span>冬日色谱<span class="eng">Colour studies</span></div>
+<div class="control">
+<div class="tabs" role="group" aria-label="取景"><button data-view="14" aria-pressed="true">南湾</button><button data-view="0">雪桥中轴</button><button data-view="12">炉火街</button></div>
+<i class="vl"></i>
+<div class="tabs" role="group" aria-label="时刻"><button data-time="0" aria-pressed="true">斜阳</button><button data-time="1">晴昼</button></div>
+</div></div>
+<div class="layout">
+<div class="figrow"><div class="figure" id="frame1">
+<img id="current1" alt="" decoding="async" fetchpriority="high"><img id="previous1" class="prev" alt="" decoding="async" loading="lazy">
+<span class="tag left">原版</span><span class="tag right">现版</span><div class="rail"><span>‹ ›</span></div>
+<input type="range" min="0" max="100" step="1" value="0" id="move1" aria-label="配色对照，拖动查看原版和现版">
+</div><div class="tools">
+<div class="quick" role="group" aria-label="对照方式">
+<button data-cut="100">原版</button><button data-cut="50">拖动对比</button><button data-cut="0">现版</button></div>
+<span class="hint">在图上左右滑动</span>
+<button class="zoom"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg>放大</button></div></div>
+<aside class="copy">
+<div class="eng" id="english">I　 /　 Cedar &amp; Patina</div>
+<h2 id="name">松烟铜绿</h2>
+<p id="desc" aria-live="polite"></p>
+<div class="schemes" id="shades" role="group" aria-label="饰面配色"></div>
+<a class="goto" id="visit" href="../#view-16-s0-l1-p0">进入这个机位 <b>↗</b></a>
+</aside></div>
+</section>
+<section id="bridge">
+<div class="chapter"><div><div class="nick"><span class="num">02</span><span class="slash">/</span><span class="eng">The viaduct</span></div><h2>从主街看见玫瑰窗</h2></div>
+<p>石桥由六跨改成五跨，中央拱洞净宽约 25.74 米。沿主街向上望，桥墩退到两侧，门廊和玫瑰窗显露出来。每层石材绕过柱角，正面和侧面的横缝保持齐平。</p></div>
+<div class="bridge">
+<div><div class="figrow"><div class="figure" id="frame2">
+<img id="current2" alt="" decoding="async" loading="lazy"><img id="previous2" class="prev" alt="" decoding="async" loading="lazy">
+<span class="tag left">原版</span><span class="tag right">现版</span><div class="rail"><span>‹ ›</span></div>
+<input type="range" min="0" max="100" step="1" value="0" id="move2" aria-label="雪桥对照，拖动查看原版和现版">
+</div><div class="tools">
+<div class="quick" role="group" aria-label="对照方式">
+<button data-cut="100">原版</button><button data-cut="50">拖动对比</button><button data-cut="0">现版</button></div>
+<span class="hint">在图上左右滑动</span>
+<button class="zoom"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg>放大</button></div></div><div class="note"><span class="hint">同一机位 · 斜阳</span><a href="../#view-11-s0-l1-p0">俯看雪桥 ↗</a></div></div>
+<div class="pair">
+<figure><button type="button" class="shot" data-zoom="look40"><img data-img="look40" alt="桥洞两侧是石墩，正中是水晶宫的玫瑰窗" loading="lazy"><span>⤢</span></button>
+<figcaption class="note">从桥洞望向水晶宫<a href="../#view-13-s0-l1-p0">走近正门 ↗</a></figcaption></figure>
+<figure><button type="button" class="shot" id="cornerZoom" data-zoom="look100"><img id="cornerPhoto" data-img="look100" alt="桥墩的水平灰缝在转角两面连续" loading="lazy"><span>⤢</span></button>
+<figcaption class="note"><button type="button" id="corner" aria-pressed="false">看改前石缝 ⇄</button><a href="../#view-15-s0-l1-p0">石桥转角 ↗</a></figcaption></figure>
+</div>
+</div></section>
+<section id="water">
+<div class="chapter"><div><div class="nick"><span class="num">03</span><span class="slash">/</span><span class="eng">Light on water</span></div><h2>当海湾映出天空</h2></div>
+<p>沿岸的水面接住木屋、雪岸与山影。天光转暗时，暖色从窗下向港湾散开。试着切换时刻，看看画面下方的水色怎样跟着变。</p></div>
+<div class="watergrid"><div>
+<button class="shot" id="waterShot" data-zoom="look10"><img id="waterPhoto" data-img="look10" alt="斜阳下的南湾和旧灯塔" loading="lazy"><span>⤢</span></button>
+<div class="note"><span class="hint">南湾 · 远眺</span><a href="../#view-12-s0-l1-p0" id="quay">贴近水面 ↗</a></div>
+</div>
+<div class="watercopy">
+<div>
+<div class="wtab" role="group" aria-label="水面光照"><button data-sun="10" aria-pressed="true">斜阳</button><button data-sun="11">晴昼</button><button data-sun="13">细雪</button></div>
+<h3 id="waterName">暖灰</h3><div class="sample"><i id="sample"></i><span id="hex"></span></div>
+<p id="hydro" aria-live="polite"></p>
+<div class="details">取自成图横向 45% 到 54.5%、底部 7% 的水面，记录 sRGB 各通道中位数。</div>
+</div>
+<div class="refs"><div class="eng">From the Lofoten Islands</div>
+<div class="mini"><div><i style="background:#655c59"></i>山影</div><div><i style="background:#76a3c0"></i>近水</div><div><i style="background:#a6bdcd"></i>亮水</div><div><i style="background:#c8d8df"></i>银光</div></div>
+<div class="details">实拍参照取自<a href="https://www.nfk.no/reiseliv/_f/p31/i1ec2652b-4f1e-4bdb-8b5e-366711673663/kjell-jakobsen-og-tonje-vestgard-besoksforvaltning-pa-grendeniva.pdf#page=3" target="_blank" rel="noopener noreferrer">雷讷峡湾</a>和<a href="https://www.outnordtravel.com/wp-content/uploads/2022/09/Lofoten-EXCLUSIVE-2023-Ingles.pdf#page=3" target="_blank" rel="noopener noreferrer">亨宁斯韦尔冬港</a>。照片里的颜色也受当时的天光、角度和曝光影响。</div>
+</div></div></div>
+</section>
+<footer><a href="#top">回到色谱 ↑</a><span class="eng">Glacier Harbour　 /　 E.01</span><a class="cta" href="../#hall-7-s1-l2-p0">夜访水晶宫 <b>↗</b></a></footer></main>
+<dialog id="big" aria-labelledby="caption"><div class="lighttools"><span id="caption"></span><button id="shut" type="button">关闭　×</button></div><img id="photo" alt=""></dialog>
+<script>'use strict'
+const files={"look0":"look0.6011cf1e51.webp","look1":"look1.89f70ee39f.webp","look4":"look4.5c0872200c.webp","look5":"look5.278a0a07b0.webp","look6":"look6.880e6ba779.webp","look7":"look7.cf900085af.webp","look8":"look8.e3af3e1fa4.webp","look9":"look9.7f8e36b61a.webp","look120":"look120.c14dad268c.webp","look121":"look121.58021f329d.webp","look124":"look124.4872178e75.webp","look125":"look125.e2fb6a1207.webp","look126":"look126.de483e43c7.webp","look127":"look127.32ae2fe2b0.webp","look128":"look128.9ece831a9b.webp","look129":"look129.d6a5d4843e.webp","look140":"look140.796cf5c825.webp","look141":"look141.7e8be9095f.webp","look144":"look144.a030216e58.webp","look145":"look145.d83473595d.webp","look146":"look146.cb51336610.webp","look147":"look147.e048234a07.webp","look148":"look148.3e48ee1533.webp","look149":"look149.4804aeef66.webp","look10":"look10.939f1a6f0d.webp","look11":"look11.b399f8e95f.webp","look13":"look13.36f2a1f185.webp","look40":"look40.74210c866c.webp","look100":"look100.59cb728e96.webp","old0":"old0.4856a7e058.webp","old1":"old1.1752ab18dc.webp","old120":"old120.7b3f4e5c67.webp","old121":"old121.018de3b669.webp","old140":"old140.4aa1369baa.webp","old141":"old141.fa99ccff6c.webp","old100":"old100.9346b80518.webp","match0":"match0.30d88d50ec.webp","matchOld0":"matchOld0.9a90db74f7.webp"},home='../'
+const $=id=>document.getElementById(id)
+const all=s=>[...document.querySelectorAll(s)]
+const tones=[
+ ['松烟铜绿','I　/　Cedar & Patina','旧木褐与松烟灰压住大块屋墙，间以氧化铜绿。暖光沿窗下铺开，深红留给穿桥的列车。','#6e594e','#3b615b','#d5ceb9'],
+ ['雾海银蓝','II　/　Mist & Silver','雾银、石板蓝和灰白屋檐接近远山的颜色。晴昼里，街上的灯光便显得格外温暖。','#465c6c','#89969b','#d7d5c9'],
+ ['炉火烟褐','III　/　Smoked Amber','烟熏橡木、黄铜和米色窗框把暖色收进一条街。适合看斜阳擦过积雪下的檐口。','#80573a','#ad8259','#e1d1b4'],
+ ['旧港赭红','IV　/　Harbour Ochre','渔屋保留偏褐的氧化铁红，少量苔绿与亚麻白穿插其间。雪地里，红墙仍然清晰。','#853c32','#51534a','#dfd4ba']
+]
+const water={
+ 10:['斜阳','暖灰','#5E5854','低处的天空染上暖色，水里还映着木岸与山影。',1],
+ 11:['晴昼','钢蓝灰','#57727F','冷天光落到港内，迎光的波纹在较深的蓝灰上浮出银色。',0],
+ 13:['细雪','雾银灰','#7A8F9C','漫射光抬亮了水面，远处的山、水和雪岸都隐进一层薄雾。',3]
+}
+let view=14,time=0,colour=0
+function photo(id,key,alt){
+ let el=$(id)
+ if(el.dataset.now!==key){
+  el.dataset.now=key
+  el.src=files[key]
+ }
+ el.alt=alt
+}
+function mark(kind,v){all('button[data-'+kind+']').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset[kind]===v)))}
+function compare(n,part){
+ const box=$('frame'+n),input=$('move'+n),range=+part
+ input.value=range;box.style.setProperty('--part',range+'%')
+ box.querySelector('.rail').hidden=range===0||range===100
+ box.querySelector('.left').hidden=range<18
+ box.querySelector('.right').hidden=range>82
+ input.setAttribute('aria-valuetext','原版占 '+range+'%，现版占 '+(100-range)+'%')
+ box.parentElement.querySelectorAll('[data-cut]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.cut===50?String(range>0&&range<100):String(+b.dataset.cut===range)))
+}
+function render(){
+ const theme=tones[colour],stamp=view*10,light=time?'晴昼':'斜阳',place=view===12?'炉火街屋檐':view===0?'雪桥中轴':'南湾全景'
+ const j=colour===0?time:(time?6:3)+colour
+ photo('current1','look'+(stamp+j),place+' · '+light+' · '+theme[0])
+ photo('previous1','old'+(stamp+time),place+' · '+light+' · 原版')
+ $('name').textContent=theme[0];$('desc').textContent=theme[2];$('english').textContent=theme[1]
+ $('visit').href=home+'#view-'+(view===12?16:view===0?11:14)+'-s0-l'+(1-time)+'-p'+colour
+ $('frame1').querySelector('.right').textContent=theme[0]
+ mark('view',view);mark('time',time);mark('tone',colour)
+}
+$('shades').innerHTML=tones.map(([name,,,a,b,c],n)=>'<button class="choice" type="button" data-tone="'+n+'"><i class="dot"></i><span class="name">'+name+'</span><span class="chips" aria-hidden="true"><i style="background:'+a+'"></i><i style="background:'+b+'"></i><i style="background:'+c+'"></i></span></button>').join('')
+all('[data-tone]').forEach(b=>b.onclick=()=>{colour=+b.dataset.tone;if(+$('move1').value>85)compare(1,0);render()})
+all('[data-time]').forEach(b=>b.onclick=()=>{time=+b.dataset.time;render()})
+all('[data-view]').forEach(b=>b.onclick=()=>{view=+b.dataset.view;render()})
+all('[data-img]').forEach(el=>el.src=files[el.dataset.img])
+all('[data-sun]').forEach(b=>b.onclick=()=>{
+ const i=+b.dataset.sun,[name,shade,rgb,text,l]=water[i]
+ photo('waterPhoto','look'+i,'南湾 · '+name+' · '+shade)
+ $('sample').style.backgroundColor=rgb;$('hex').textContent=rgb
+ $('waterName').textContent=shade;$('hydro').textContent=text
+ $('waterShot').dataset.zoom='look'+i;$('quay').href=home+'#view-12-s0-l'+l+'-p0'
+ mark('sun',i)
+})
+function openBig(url,title){
+ $('photo').src=url;$('photo').alt=title;$('caption').textContent=title
+ $('big').showModal();$('shut').focus()
+}
+all('[data-zoom]').forEach(b=>b.onclick=()=>openBig(files[b.dataset.zoom],b.querySelector('img').alt))
+$('shut').onclick=()=>$('big').close();$('photo').onclick=()=>$('big').close()
+for(const n of [1,2]){
+ const p=$('frame'+n).parentElement
+ p.querySelectorAll('[data-cut]').forEach(b=>b.onclick=()=>compare(n,+b.dataset.cut))
+ p.querySelector('.zoom').onclick=()=>{
+  const im=$(+$('move'+n).value===100?'previous'+n:'current'+n)
+  openBig(im.src,im.alt)
+ }
+ $('move'+n).oninput=e=>compare(n,e.target.value)
+ compare(n,n===1?0:31)
+}
+photo('current2','match0','雪桥中轴 · 五跨拱桥')
+photo('previous2','matchOld0','雪桥中轴 · 原版')
+document.querySelector('[data-sun="10"]').click()
+const m=location.hash.match(/^#(street|bay|axis)-(day|dusk)-p([0-3])$/)
+if(m){view=m[1]==='bay'?14:m[1]==='axis'?0:12;time=+(m[2]==='day');colour=+m[3]}
+render()
+
+$('corner').onclick=()=>{
+ const before=$('corner').getAttribute('aria-pressed')!=='true',key=before?'old100':'look100'
+ $('corner').setAttribute('aria-pressed',String(before))
+ $('corner').textContent=before?'看改后石缝 ⇄':'看改前石缝 ⇄'
+ $('cornerZoom').dataset.zoom=key
+ photo('cornerPhoto',key,before?'石桥转角 · 原版':'石桥转角 · 水平灰缝绕过四角')
+}
+</script></body></html>
